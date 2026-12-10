@@ -1,0 +1,1045 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecf9f3db3da18674d9f8a02b35802f97, type: 3}
+  m_Name: Level 034
+  m_EditorClassIdentifier: 
+  size: {x: 9, y: 11}
+  levelElements:
+  - type: 2
+    position: {x: 0, y: 0}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 1, y: 0}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 2, y: 0}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 3, y: 0}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 4, y: 0}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 5, y: 0}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 6, y: 0}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 7, y: 0}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 0}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 0, y: 1}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 1, y: 1}
+    blockImageID: 0
+    blockImagePartID: 0
+    blockType: 20
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 2, y: 1}
+    blockImageID: 1
+    blockImagePartID: 2
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 3, y: 1}
+    blockImageID: 3
+    blockImagePartID: 1
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 4, y: 1}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 2
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 5, y: 1}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 6, y: 1}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 7, y: 1}
+    blockImageID: 2
+    blockImagePartID: 1
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 1}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 0, y: 2}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 1, y: 2}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 20
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 2, y: 2}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 3, y: 2}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 4, y: 2}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 5, y: 2}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 6, y: 2}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 7, y: 2}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 2}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 0, y: 3}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 1, y: 3}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 2, y: 3}
+    blockImageID: 3
+    blockImagePartID: 4
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 3, y: 3}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 4, y: 3}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 5, y: 3}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 6, y: 3}
+    blockImageID: 0
+    blockImagePartID: 1
+    blockType: 13
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 7, y: 3}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 3}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 0, y: 4}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 1, y: 4}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 2, y: 4}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 3, y: 4}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 4, y: 4}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 5, y: 4}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 6, y: 4}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 13
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 7, y: 4}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 4}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 0
+    position: {x: 0, y: 5}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 0
+    position: {x: 1, y: 5}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 0
+    position: {x: 2, y: 5}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 0
+    position: {x: 3, y: 5}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 0
+    position: {x: 4, y: 5}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 5, y: 5}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 6, y: 5}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 7, y: 5}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 5}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 0, y: 6}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 1, y: 6}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 2, y: 6}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 3, y: 6}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 4, y: 6}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 5, y: 6}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 6, y: 6}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 7, y: 6}
+    blockImageID: 3
+    blockImagePartID: 3
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 6}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 0, y: 7}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 1, y: 7}
+    blockImageID: 1
+    blockImagePartID: 0
+    blockType: 20
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 2, y: 7}
+    blockImageID: 3
+    blockImagePartID: 0
+    blockType: 2
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 3, y: 7}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 4, y: 7}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 5, y: 7}
+    blockImageID: 1
+    blockImagePartID: 1
+    blockType: 14
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 6, y: 7}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 7, y: 7}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 7}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 0, y: 8}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 1, y: 8}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 20
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 2, y: 8}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 3, y: 8}
+    blockImageID: 2
+    blockImagePartID: 0
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 4, y: 8}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 5, y: 8}
+    blockImageID: 3
+    blockImagePartID: 2
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 6, y: 8}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 7, y: 8}
+    blockImageID: 2
+    blockImagePartID: 2
+    blockType: 3
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 8}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 0, y: 9}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 1, y: 9}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 3
+    position: {x: 2, y: 9}
+    blockImageID: 0
+    blockImagePartID: 2
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 3, y: 9}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 4, y: 9}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 5, y: 9}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 6, y: 9}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 1
+    position: {x: 7, y: 9}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 9}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 0, y: 10}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 1, y: 10}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 2, y: 10}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 3, y: 10}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 4, y: 10}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 5, y: 10}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 6, y: 10}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 7, y: 10}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  - type: 2
+    position: {x: 8, y: 10}
+    blockImageID: -1
+    blockImagePartID: -1
+    blockType: 0
+    blockColor: 0
+    blockEffects: []
+    interactableObjectData:
+      type: 0
+      obstacleColor: 0
+  images:
+  - size: {x: 3, y: 3}
+    scale: {x: 1, y: 1}
+    color: 3
+    sprite: {fileID: 21300000, guid: f73a738fdd4811e488a8180eb9582225, type: 3}
+    imageParts:
+    - position: {x: 0, y: 0}
+    - position: {x: 1, y: 0}
+    - position: {x: 1, y: 2}
+  - size: {x: 3, y: 3}
+    scale: {x: 1, y: 1}
+    color: 7
+    sprite: {fileID: 21300000, guid: 190952e35215d4e43a3e5b4a6449aa8c, type: 3}
+    imageParts:
+    - position: {x: 0, y: 0}
+    - position: {x: 1, y: 2}
+    - position: {x: 1, y: 0}
+  - size: {x: 3, y: 2}
+    scale: {x: 0.76, y: 1}
+    color: 8
+    sprite: {fileID: 21300000, guid: f40d6e98e0dc45a4187169ff98c971c4, type: 3}
+    imageParts:
+    - position: {x: 0, y: 0}
+    - position: {x: 2, y: 0}
+    - position: {x: 1, y: 0}
+  - size: {x: 3, y: 3}
+    scale: {x: 1, y: 1}
+    color: 5
+    sprite: {fileID: 21300000, guid: ae76c5ef552e0fb44b118c4897fdec52, type: 3}
+    imageParts:
+    - position: {x: 0, y: 0}
+    - position: {x: 0, y: 1}
+    - position: {x: 1, y: 1}
+    - position: {x: 2, y: 1}
+    - position: {x: 2, y: 0}
+  duration: 180
+  type: 1
+  specialNote: 
+  useInRandomizer: 1

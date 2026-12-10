@@ -1,0 +1,6 @@
+v1.0.1
+Improved support of Unity 6
+Fixed Dev panel
+
+v1.0.0
+Release
