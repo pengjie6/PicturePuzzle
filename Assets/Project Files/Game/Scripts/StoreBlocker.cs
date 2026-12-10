@@ -11,7 +11,7 @@ namespace Watermelon
     ///
     /// 背景：此前已删除主菜单的"商店"大按钮，但仍有三条路径可以进入商店：
     /// 1. 主菜单金币栏的"+"按钮（UIMainMenu.AddCoinsButton → ShowPage&lt;UIStore&gt;）；
-    /// 2. 星具数量不足时选择星具（PUController → UIStore.OpenAsOverlay）；
+    /// 2. 云具数量不足时选择云具（PUController → UIStore.OpenAsOverlay）；
     /// 3. 体力不足且金币不够时（UIAddLivesPanel.OnCoinsButtonClick → OpenAsOverlay）。
     ///
     /// 本组件在场景加载后：

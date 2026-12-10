@@ -536,8 +536,8 @@ MonoBehaviour:
   levelNumber: {fileID: 1430871850070419528}
   backImage: {fileID: 6644329423838029627}
   button: {fileID: 6612227443437470908}
-  closedBackSprite: {fileID: 21300000, guid: 5c3f758ad7d676449bf987931f506c76, type: 3}
-  currentBackSprite: {fileID: 21300000, guid: 914a360ea92b94a47864ace71719243d, type: 3}
+  closedBackSprite: {fileID: 21300000, guid: c218c2ccc10d4a19894a30d594454267, type: 3}
+  currentBackSprite: {fileID: 21300000, guid: 8f171535a07847bc9c45aca3dbd00c5d, type: 3}
   scaleMin: 1
   scaleMax: 1.1
   scaleSpeed: 1.2

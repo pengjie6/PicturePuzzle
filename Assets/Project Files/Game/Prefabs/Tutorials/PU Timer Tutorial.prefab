@@ -47,4 +47,4 @@ MonoBehaviour:
   tutorialId: 2
   autoInitialise: 0
   textHighlightColor: {r: 1, g: 0, b: 0, a: 1}
-  firstMessage: 使用这个星具<br>冻结倒计时
+  firstMessage: 使用这个云具<br>冻结倒计时
