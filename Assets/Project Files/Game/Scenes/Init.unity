@@ -582,7 +582,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 再试一次
+  m_text: "\u518D\u8BD5\u4E00\u6B21"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 781095ea128f1d64884a9fd28a6cead2, type: 2}
   m_sharedMaterial: {fileID: -1362382178054292002, guid: 781095ea128f1d64884a9fd28a6cead2,
@@ -690,11 +690,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   adPlatformType: 0
-  AppId: tt1ede686380a0448002
+  AppId: tte291942c7ce1ba7c07
   videoAdIdList:
-  - 13a9ij4f853g9a1abm
+  - 10huljpncmb5ajj8ek
   interAdIdList:
-  - '267opbvkyti6chi55t '
+  - 2u8naoy5m7o4l90ba5
 --- !u!4 &1173485566
 Transform:
   m_ObjectHideFlags: 0
@@ -1220,7 +1220,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 星图加载中..
+  m_text: "\u661F\u56FE\u52A0\u8F7D\u4E2D.."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 781095ea128f1d64884a9fd28a6cead2, type: 2}
   m_sharedMaterial: {fileID: -1362382178054292002, guid: 781095ea128f1d64884a9fd28a6cead2,

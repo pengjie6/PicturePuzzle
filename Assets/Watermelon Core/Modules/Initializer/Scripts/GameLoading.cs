@@ -163,6 +163,8 @@ namespace Watermelon
 
             loadingGraphics.SetLoadingState(1.0f, "加载完成");
 
+            Debug.Log("[Loading] 场景已加载完成，准备关闭加载页");
+
             if (useManualControl)
             {
                 // Debug check if MarkAsReadyToHide is implemented

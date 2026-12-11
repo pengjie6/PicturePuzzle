@@ -833,7 +833,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "前往星港"
+  m_Text: "前往侧边栏"
 --- !u!1 &7693483927321548860
 GameObject:
   m_ObjectHideFlags: 0

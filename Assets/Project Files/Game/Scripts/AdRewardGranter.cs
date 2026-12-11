@@ -12,13 +12,18 @@ namespace Watermelon
     /// 导致其私有回调 onCompleted 始终为 null——玩家看完激励视频后
     /// 不会收到任何星辉奖励。
     ///
-    /// 关键细节：AdConfirm 根物体在 jiliBtn 中默认是隐藏的（m_IsActive=0），
-    /// 其 Awake（注册静态单例 instance 的地方）要等弹窗第一次被激活才运行。
-    /// 因此不能只在场景加载时挂载一次，必须持续轮询：单例一出现就补挂奖励回调。
+    /// v2 修复（2026-12-11）：旧版用 GetField("instance")/GetField("onCompleted")
+    /// 按名字反射，但 OPS Obfuscator 开启了 Obfuscate_Fields=True，
+    /// WebGL 构建会把这两个私有字段重命名，导致 GetField 返回 null、
+    /// 回调永远挂不上 → 看完广告静默不发金币。
     ///
-    /// 本组件通过运行时创建的常驻宿主物体定期轮询（约每 10 帧），
-    /// 在单例出现且回调为空时挂载 GrantReward：
-    /// 看完激励视频发放 REWARD_COINS 枚星辉。
+    /// 新策略：按"字段类型"匹配而不是按名字匹配——
+    ///   - 静态单例字段：类型为 AdConfirm 的 static 字段（全局唯一）
+    ///   - 回调字段：类型为 Action 的私有实例字段（AdConfirm 中唯一）
+    /// 无论字段被混淆成什么名字都能找到。
+    ///
+    /// 关键细节：AdConfirm 根物体默认隐藏，其 Awake（注册单例的地方）
+    /// 要等弹窗第一次被激活才运行。因此必须持续轮询：单例一出现就补挂回调。
     ///
     /// 若以后想调整奖励数额，修改下方 REWARD_COINS 即可；
     /// 把 ENABLED 改为 false 可恢复模板默认行为（看完广告无奖励）。
@@ -31,8 +36,9 @@ namespace Watermelon
         /// <summary>每次完整观看激励视频奖励的星辉数量。</summary>
         private const int REWARD_COINS = 500;
 
-        private static FieldInfo instanceField;
-        private static FieldInfo callbackField;
+        private static FieldInfo instanceField;   // AdConfirm 的静态单例字段（按类型匹配）
+        private static FieldInfo callbackField;   // AdConfirm 的回调字段（按 Action 类型匹配）
+        private static bool fieldLookupFailedLogged;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Register()
@@ -43,6 +49,7 @@ namespace Watermelon
             GameObject host = new GameObject("AdRewardGranter (Host)");
             UnityEngine.Object.DontDestroyOnLoad(host);
             host.AddComponent<AdRewardGranter>();
+            Debug.Log("[AdRewardGranter] v2 已启动（按类型反射，抗混淆字段重命名）。");
         }
 
         private void Update()
@@ -53,21 +60,60 @@ namespace Watermelon
             HookRewardCallback();
         }
 
-        private static void HookRewardCallback()
+        /// <summary>
+        /// 按字段类型定位 AdConfirm 的单例字段与回调字段（对混淆重命名免疫）。
+        /// </summary>
+        private static void ResolveFields()
         {
-            // 缓存反射字段信息
+            Type t = typeof(AdConfirm);
+
+            // 静态单例：类型恰为 AdConfirm 的 static 字段
+            foreach (FieldInfo f in t.GetFields(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
+            {
+                if (f.FieldType == t && f.IsStatic)
+                {
+                    instanceField = f;
+                    break;
+                }
+            }
+
+            // 回调：类型为 Action 的实例字段（AdConfirm 中唯一）
+            foreach (FieldInfo f in t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
+            {
+                if (f.FieldType == typeof(Action))
+                {
+                    callbackField = f;
+                    break;
+                }
+            }
+
             if (instanceField == null || callbackField == null)
             {
-                instanceField = typeof(AdConfirm).GetField("instance",
-                    BindingFlags.NonPublic | BindingFlags.Static);
-                callbackField = typeof(AdConfirm).GetField("onCompleted",
-                    BindingFlags.NonPublic | BindingFlags.Instance);
+                if (!fieldLookupFailedLogged)
+                {
+                    fieldLookupFailedLogged = true;
+                    Debug.LogError($"[AdRewardGranter] 无法按类型定位 AdConfirm 字段：" +
+                        $"instance={(instanceField != null ? instanceField.Name : "未找到")} " +
+                        $"callback={(callbackField != null ? callbackField.Name : "未找到")}。" +
+                        "请确认 AdConfirm 结构未被大改。");
+                }
+                return;
+            }
 
+            Debug.Log($"[AdRewardGranter] 字段定位成功（混淆后实际名）：{instanceField.Name} / {callbackField.Name}");
+        }
+
+        private static void HookRewardCallback()
+        {
+            if (instanceField == null || callbackField == null)
+            {
+                ResolveFields();
                 if (instanceField == null || callbackField == null) return;
             }
 
             // 弹窗尚未实例化/激活时单例为 null，静默跳过，下轮再查
-            if (instanceField.GetValue(null) is not AdConfirm adConfirm || adConfirm == null) return;
+            object raw = instanceField.GetValue(null);
+            if (!(raw is AdConfirm adConfirm) || adConfirm == null) return;
 
             // 回调已被设置过（含其他代码调用 AdConfirm.Show 设置的）则不覆盖
             if (callbackField.GetValue(adConfirm) is Action existing && existing != null) return;

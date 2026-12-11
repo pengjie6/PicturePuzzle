@@ -35,6 +35,11 @@ public class TikTokPlatform : IAdPlatform
     private string interAdId = "";
     private float moduleStartTime;
     private float lastShowTime;
+    private bool interPendingShow;          // 已收到展示请求，正在等加载完成
+    private float interPendingExpireTime;   // 挂起请求的有效期，过期就不再突然弹出来
+    private bool interShowing;              // 正在展示中，避免重复 Show
+    private int interErrorCount;            // 连续失败次数，用于退避
+    private float interCooldownUntil;       // 冷却截止时间，冷却期内不再创建
 
     // 埋点
     private readonly string ecpmURL = "https://ecpm.xxhygames.com/openid/openlog/insertlog";  // ECPM后台地址
@@ -45,8 +50,8 @@ public class TikTokPlatform : IAdPlatform
     public TikTokPlatform(string appId, string videoAdId, string interAdId)
     {
         this.miniAppid = appId ?? "";
-        this.videoAdId = videoAdId;
-        this.interAdId = interAdId;
+        this.videoAdId = SanitizeAdId(videoAdId);
+        this.interAdId = SanitizeAdId(interAdId);
         if (string.IsNullOrEmpty(this.miniAppid))
         {
             // AppID 只用于 ECPM/转化回传，广告本身按广告位 ID 播放，不影响收益流程。
@@ -88,6 +93,7 @@ public class TikTokPlatform : IAdPlatform
 
     #region 插屏广告
 
+    /// <summary>
     /// 创建并播放插屏广告，在广告模块启动15s内不允许展示插屏广告，在任何地方调用API.GetStarkAdManager，就会启动广告模块
     /// 两个插屏广告展示间隔不能少于30s
     /// 插屏广告支持多实例。简单回调设置，插屏广告完成和错误的回调函数
@@ -95,41 +101,81 @@ public class TikTokPlatform : IAdPlatform
     /// 提供接口可以手动销毁
     /// 错误码由sdk传出，原因参考
     /// https://microapp.bytedance.com/docs/zh-CN/mini-game/develop/open-capacity/ads/tt-create-interstitial-ad
+    /// </summary>
     public override void ShowInterstitialAd(string AdId)
     {
-        Debug.Log("播放插屏广告");
+        string cleanId = SanitizeAdId(AdId);
+        Debug.Log($"[插屏] 收到展示请求，广告位=\"{(string.IsNullOrEmpty(cleanId) ? "<空>" : cleanId)}\"");
+
+        if (string.IsNullOrEmpty(cleanId))
+        {
+            Debug.LogWarning("[插屏] 广告位 ID 为空，跳过本次展示（检查 Init 场景 AdManager 的 interAdIdList）");
+            return;
+        }
 
         // 广告位变化时重建实例，避免继续使用旧广告位
-        if (!string.IsNullOrEmpty(AdId) && this.interAdId != AdId)
+        if (this.interAdId != cleanId)
         {
-            this.interAdId = AdId;
+            this.interAdId = cleanId;
             this.RemoveInterstitialAd();
+            this.interPendingShow = false;
         }
 
         float now = Time.realtimeSinceStartup;
+
+        // 兜底：部分机型插屏关闭回调可能不触发，卡在「展示中」会把后续插屏永久挡住
+        if (interShowing && now - lastShowTime > 90f)
+        {
+            this.interShowing = false;
+            Debug.LogWarning("[插屏] 上次展示超过 90s 仍没收到关闭回调，已重置展示状态");
+        }
+
+        // 抖音规则：广告模块启动 15s 内不允许展示插屏
         if (now - moduleStartTime < 15f)
         {
-            Debug.LogWarning("广告模块启动15秒内不能展示插屏广告");
+            Debug.LogWarning($"[插屏] 广告模块启动未满 15s（当前 {now - moduleStartTime:F1}s），本次不展示");
             return;
         }
+
+        // 抖音规则：两次插屏展示间隔不能少于 30s
         if (now - lastShowTime < 30f)
         {
             float remainingTime = 30f - (now - lastShowTime);
-            Debug.LogWarning($"两次插屏广告展示间隔需大于30秒，剩余时间: {remainingTime:F1} 秒");
+            Debug.LogWarning($"[插屏] 距上次展示不足 30 秒，剩余 {remainingTime:F1}s，本次不展示");
+            return;
+        }
+
+        if (interShowing)
+        {
+            Debug.LogWarning("[插屏] 当前正在展示中，忽略本次请求");
+            return;
+        }
+
+        // 创建失败后的冷却期，避免「失败 → 立刻重试 → 再失败」把日志刷爆
+        if (now < interCooldownUntil)
+        {
+            Debug.LogWarning($"[插屏] 上一个实例创建失败，冷却中（剩余 {interCooldownUntil - now:F1}s），本次不展示");
             return;
         }
 
         if (interAdIns == null)
         {
+            // 没有实例：创建并把这次请求挂起，加载成功后立刻展示，
+            // 不再出现「第一次请求只加载、永远不播」的情况。
+            this.interPendingShow = true;
+            this.interPendingExpireTime = now + 10f;
+
             try
             {
                 this.CreateInterstitialAd();
+                Debug.Log("[插屏] 实例不存在，已发起加载，加载完成后自动展示（最多等待 10s）");
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[抖音广告] 创建插屏失败：{e.Message}");
+                this.interPendingShow = false;
+                Debug.LogWarning($"[插屏] 创建实例失败：{e.Message}");
             }
-            Debug.LogWarning("插屏广告开始加载，本次先不展示");
+
             return;
         }
 
@@ -140,53 +186,174 @@ public class TikTokPlatform : IAdPlatform
         }
         catch (Exception e)
         {
-            Debug.LogWarning($"[抖音广告] 查询插屏状态异常：{e.Message}");
+            Debug.LogWarning($"[插屏] 查询加载状态异常：{e.Message}");
         }
 
         if (!loaded)
         {
-            Debug.LogWarning("插屏广告尚未加载完成，本次跳过");
+            // 正在加载中：同样挂起，OnLoad 回调到了再播
+            this.interPendingShow = true;
+            this.interPendingExpireTime = now + 10f;
+            Debug.Log("[插屏] 尚未加载完成，已挂起请求，加载完成后自动展示");
             return;
         }
+
+        this.DoShowInterstitial();
+    }
+
+    /// <summary>
+    /// 真正调用 Show，统一收口在这里，方便加"正在展示"保护和统计。
+    /// </summary>
+    private void DoShowInterstitial()
+    {
+        if (interAdIns == null || interShowing)
+        {
+            return;
+        }
+
+        this.interPendingShow = false;
+        this.interShowing = true;
 
         try
         {
             interAdIns.Show();
-            lastShowTime = now;
+            this.lastShowTime = Time.realtimeSinceStartup;
+            this.interErrorCount = 0;
+            Debug.Log("[插屏] 已调用 Show()");
         }
         catch (Exception e)
         {
-            Debug.LogWarning($"[抖音广告] 展示插屏异常：{e.Message}");
+            this.interShowing = false;
+            Debug.LogWarning($"[插屏] 调用 Show() 异常：{e.Message}");
+            this.ScheduleInterstitialRetry();
         }
     }
 
     private void CreateInterstitialAd()
     {
+        if (string.IsNullOrEmpty(this.interAdId))
+        {
+            Debug.LogWarning("[插屏] 广告位 ID 为空，跳过创建");
+            return;
+        }
+
         interAdIns = TT.CreateInterstitialAd(new CreateInterstitialAdParam { InterstitialAdId = this.interAdId });
+
         interAdIns.OnClose += () =>
         {
-            Debug.Log("插屏广告关闭");
-            // 1.销毁实例
+            Debug.Log("[插屏] 已关闭");
+            this.interShowing = false;
+
+            // 1.销毁实例（插屏实例只能展示一次）
             this.RemoveInterstitialAd();
-            // 2.重新创建新的广告实例
+            // 2.重新创建新的广告实例做预加载
             try { this.CreateInterstitialAd(); }
-            catch (Exception e) { Debug.LogWarning($"[抖音广告] 预创建插屏失败：{e.Message}"); }
+            catch (Exception e) { Debug.LogWarning($"[插屏] 预创建失败：{e.Message}"); }
             // 3.发送埋点
             this.SendGameAddiction();
         };
-        interAdIns.OnLoad += () => Debug.Log("插屏广告加载完成");
+
+        interAdIns.OnLoad += () =>
+        {
+            Debug.Log("[插屏] 加载完成");
+            this.interErrorCount = 0;
+
+            if (!interPendingShow)
+            {
+                return;
+            }
+
+            if (Time.realtimeSinceStartup <= interPendingExpireTime)
+            {
+                Debug.Log("[插屏] 命中等待中的展示请求，立即展示");
+                this.DoShowInterstitial();
+            }
+            else
+            {
+                this.interPendingShow = false;
+                Debug.Log("[插屏] 加载完成，但展示请求已过期，本次只做预加载");
+            }
+        };
+
         interAdIns.OnError += (code, message) =>
         {
-            Debug.LogWarning($"插屏广告异常 ： {code}  {message}");
+            Debug.LogWarning($"[插屏] 异常 code={code} msg={message}（广告位=\"{this.interAdId}\"）");
             this.RemoveInterstitialAd();
+            this.interPendingShow = false;
+            this.ScheduleInterstitialRetry();
         };
-        interAdIns.Load();
+
+        try
+        {
+            interAdIns.Load();
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"[插屏] 调用 Load() 异常：{e.Message}");
+        }
+    }
+
+    /// <summary>
+    /// 失败退避：2s → 5s，连续失败 3 次后整 60s 再试。
+    /// 广告位没审核通过时错误回调会疯狂触发，不退避会把日志和 JS 桥都打爆。
+    /// </summary>
+    private void ScheduleInterstitialRetry()
+    {
+        this.interErrorCount++;
+
+        float delay;
+        if (this.interErrorCount >= 3)
+        {
+            delay = 60f;
+            Debug.LogWarning($"[插屏] 已连续失败 {this.interErrorCount} 次，{delay:F0}s 后再试（多半是广告位 ID 无效或未审核通过）");
+        }
+        else
+        {
+            delay = this.interErrorCount == 1 ? 2f : 5f;
+            Debug.Log($"[插屏] {delay:F0}s 后重试创建");
+        }
+
+        this.interCooldownUntil = Time.realtimeSinceStartup + delay;
+
+        var manager = AdManager.Instance;
+        if (manager != null)
+        {
+            manager.StartCoroutine(this.RetryCreateInterstitial(delay));
+        }
+    }
+
+    private IEnumerator RetryCreateInterstitial(float delay)
+    {
+        yield return new WaitForSecondsRealtime(delay);
+
+        // 期间用户可能已经手动触发过，实例存在就不重复创建
+        if (interAdIns != null)
+        {
+            yield break;
+        }
+
+        try { this.CreateInterstitialAd(); }
+        catch (Exception e) { Debug.LogWarning($"[插屏] 重试创建失败：{e.Message}"); }
     }
 
     private void RemoveInterstitialAd()
     {
-        interAdIns?.Destroy();
+        if (interAdIns != null)
+        {
+            try { interAdIns.Destroy(); }
+            catch (Exception e) { Debug.LogWarning($"[插屏] 销毁实例异常：{e.Message}"); }
+        }
+
         interAdIns = null;
+        this.interShowing = false;
+    }
+
+    /// <summary>
+    /// 广告位 ID 兜底清理，统一走 AdManager 里那一份实现，避免两处规则漂移。
+    /// </summary>
+    private static string SanitizeAdId(string raw)
+    {
+        return AdManager.SanitizeAdId(raw);
     }
 
     #endregion
@@ -221,8 +388,9 @@ public class TikTokPlatform : IAdPlatform
         Time.timeScale = 0; // 看广告需要暂停游戏
 
         // 广告位发生变化时必须重建实例，否则会继续播旧的广告位
-        bool needRecreate = rewardedVideoAd == null || this.videoAdId != videoAdId;
-        this.videoAdId = videoAdId;
+        string cleanVideoId = SanitizeAdId(videoAdId);
+        bool needRecreate = rewardedVideoAd == null || this.videoAdId != cleanVideoId;
+        this.videoAdId = cleanVideoId;
         onRewardSuccess = onSuccess;
         onRewardFail = onFail;
 

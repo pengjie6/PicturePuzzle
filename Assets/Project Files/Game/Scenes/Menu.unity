@@ -1735,6 +1735,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: cebianPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 2355152399712804049, guid: 45c5541ea8cbd194f8138524693fa094,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 312ff51a88482a1479e03bf6b267a9e4,
+        type: 3}
     - target: {fileID: 8793823573447025109, guid: 45c5541ea8cbd194f8138524693fa094,
         type: 3}
       propertyPath: m_Pivot.x

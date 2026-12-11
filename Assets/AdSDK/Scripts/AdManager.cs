@@ -119,6 +119,11 @@ public class AdManager : MonoBehaviour
             Debug.LogWarning("插屏广告位ID列表为空, 将使用默认广告位");
         }
 
+        // 广告位 ID 兜底清理：场景里手填的 ID 很容易带上尾随空格或不可见字符，
+        // 抖音 SDK 会把字符串原样透传给 JS 层，表现就是「ID 看着对，但 createInterstitialAd:fail」。
+        this.SanitizeAdIdList(this.videoAdIdList, "激励视频");
+        this.SanitizeAdIdList(this.interAdIdList, "插屏");
+
         // 仅接入抖音小游戏平台
         platFormIns = new TikTokPlatform(this.AppId, this.GetRandVideoAdId(), this.GetRandScreenAdId());
         
@@ -231,25 +236,71 @@ public class AdManager : MonoBehaviour
     // 随机取一个激励视频广告位ID
     private string GetRandVideoAdId()
     {
-        if (this.videoAdIdList.Count == 0)
+        if (this.videoAdIdList == null || this.videoAdIdList.Count == 0)
         {
             Debug.LogWarning("videoAdIdList is empty, using default ad id");
             return "f32bf9970ah83mq1kg"; // 默认广告ID，防止空字符串
         }
         int index = UnityEngine.Random.Range(0, this.videoAdIdList.Count);
-        return this.videoAdIdList[index];
+        return SanitizeAdId(this.videoAdIdList[index]);
     }
 
     // 随机取一个插屏广告位ID
     private string GetRandScreenAdId()
     {
-        if (this.interAdIdList.Count == 0)
+        if (this.interAdIdList == null || this.interAdIdList.Count == 0)
         {
             Debug.LogWarning("interAdIdList is empty, using default ad id");
             return "dk217ga5e5b48uo4gh"; // 默认广告ID，防止空字符串
         }
         int index = UnityEngine.Random.Range(0, this.interAdIdList.Count);
-        return this.interAdIdList[index];
+        return SanitizeAdId(this.interAdIdList[index]);
+    }
+
+    /// <summary>
+    /// 去掉广告位 ID 两端空格以及零宽空格 / BOM 等不可见字符。
+    /// 抖音 SDK 不会帮你 Trim，带着空格去创建广告会直接 createAd:fail。
+    /// </summary>
+    public static string SanitizeAdId(string raw)
+    {
+        if (string.IsNullOrEmpty(raw))
+        {
+            return string.Empty;
+        }
+
+        return raw.Trim()
+                  .Replace("\u200b", string.Empty)
+                  .Replace("\u200c", string.Empty)
+                  .Replace("\ufeff", string.Empty);
+    }
+
+    /// <summary>
+    /// 就地清理广告位列表：空项移除，带脏字符的项修正并打日志，方便下次一眼看出是谁填错了。
+    /// </summary>
+    private void SanitizeAdIdList(List<string> list, string tag)
+    {
+        if (list == null)
+        {
+            return;
+        }
+
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            string clean = SanitizeAdId(list[i]);
+
+            if (string.IsNullOrEmpty(clean))
+            {
+                Debug.LogWarning($"[广告] {tag}广告位第 {i + 1} 项为空，已移除");
+                list.RemoveAt(i);
+                continue;
+            }
+
+            if (clean != list[i])
+            {
+                Debug.LogWarning($"[广告] {tag}广告位第 {i + 1} 项含空格或不可见字符，已自动清理：\"{list[i]}\" -> \"{clean}\"");
+                list[i] = clean;
+            }
+        }
     }
 
     // 限制 0.5 秒内广告只能触发一次

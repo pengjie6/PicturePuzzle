@@ -38,17 +38,34 @@
                 float2 uv         : TEXCOORD0;
             };
 
-            // Fullscreen triangle generated from SV_VertexID
-            Varyings Vert(uint vertexID : SV_VertexID)
+            // GLES2 (WebGL1) 不支持 SV_VertexID，与 URP 核心 Blit.hlsl 相同的处理方式：
+            // GLES 下直接使用 Blitter 全屏三角形 mesh 的真实顶点数据，其余平台仍用 SV_VertexID
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float2 uv         : TEXCOORD0;
+            #if !defined(SHADER_API_GLES)
+                uint vertexID : SV_VertexID;
+            #endif
+            };
+
+            Varyings Vert(Attributes input)
             {
                 Varyings o;
 
+            #if defined(SHADER_API_GLES)
+                // GLES2: 使用 Blitter 传入的真实顶点数据（与 URP 核心 Blit.hlsl 一致）
+                o.positionCS = input.positionOS;
+                o.uv = input.uv;
+            #else
+                // Fullscreen triangle generated from SV_VertexID
                 // 0:(-1,-1)  1:(-1,3)  2:(3,-1)
-                float2 pos = float2((vertexID == 2) ? 3.0 : -1.0,
-                                    (vertexID == 1) ? 3.0 : -1.0);
+                float2 pos = float2((input.vertexID == 2) ? 3.0 : -1.0,
+                                    (input.vertexID == 1) ? 3.0 : -1.0);
 
                 o.positionCS = float4(pos, 0.0, 1.0);
                 o.uv = pos * 0.5 + 0.5;
+            #endif
                 return o;
             }
 
@@ -57,7 +74,8 @@
                 float2 uv = i.uv;
 
                 // Flip UVs for BOTH scene + mask in this pipeline
-                #if UNITY_UV_STARTS_AT_TOP
+                // GLES2 走 Blitter mesh uv（与核心 Blit.hlsl 一致），无需翻转
+                #if UNITY_UV_STARTS_AT_TOP && !defined(SHADER_API_GLES)
                     uv.y = 1.0 - uv.y;
                 #endif
 

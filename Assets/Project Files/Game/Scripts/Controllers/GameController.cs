@@ -327,7 +327,7 @@ namespace Watermelon
                     {
                         LivesSystem.LockLife();
 
-                        SceneManager.LoadScene(GameConsts.SCENE_GAME);
+                        LoadingCurtain.LoadScene(GameConsts.SCENE_GAME);
                     });
                 });
             }
@@ -345,7 +345,7 @@ namespace Watermelon
                             {
                                 LivesSystem.LockLife();
 
-                                SceneManager.LoadScene(GameConsts.SCENE_GAME);
+                                LoadingCurtain.LoadScene(GameConsts.SCENE_GAME);
                             });
                         });
                     }
@@ -379,11 +379,11 @@ namespace Watermelon
                 {
                     if (currentSession.DisplayLevelIndex + 1 < gameData.SkipReturningToMenuUntilLevel)
                     {
-                        SceneManager.LoadScene(GameConsts.SCENE_GAME);
+                        LoadingCurtain.LoadScene(GameConsts.SCENE_GAME);
                     }
                     else
                     {
-                        SceneManager.LoadScene(GameConsts.SCENE_MENU);
+                        LoadingCurtain.LoadScene(GameConsts.SCENE_MENU);
                     }
                 });
             });
@@ -393,7 +393,7 @@ namespace Watermelon
         {
             Unload(() =>
             {
-                SceneManager.LoadScene(GameConsts.SCENE_MENU);
+                LoadingCurtain.LoadScene(GameConsts.SCENE_MENU);
 
                 unloadCallback?.Invoke();
             });
