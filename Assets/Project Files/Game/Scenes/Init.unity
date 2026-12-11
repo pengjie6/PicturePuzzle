@@ -694,7 +694,7 @@ MonoBehaviour:
   videoAdIdList:
   - 13a9ij4f853g9a1abm
   interAdIdList:
-  - '267opbvkyti6chi55t '
+  - 267opbvkyti6chi55t
 --- !u!4 &1173485566
 Transform:
   m_ObjectHideFlags: 0

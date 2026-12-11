@@ -61,7 +61,7 @@ namespace Watermelon
             {
                 Unload(() =>
                 {
-                    SceneManager.LoadScene(GameConsts.SCENE_GAME);
+                    LoadingCurtain.LoadScene(GameConsts.SCENE_GAME);
 
                     if (musicSource != null)
                         musicSource.Fade(1, 0.3f);

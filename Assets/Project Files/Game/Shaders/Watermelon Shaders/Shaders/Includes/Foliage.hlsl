@@ -18,7 +18,11 @@
         float2 mask = tex2Dlod(_FoliageMask, float4(uv, 0, 0)).rg;
 
         float3 value;
-        for (int i = 0; i < _FoliagePositionsCount; i++) {
+        // GLES2 / WebGL1：循环边界必须是常量（不能与 _FoliagePositionsCount 比较），
+        // 否则 shader variant 编译失败。数组本身固定 10 个，故用常量上界 + 提前 break。
+        for (int i = 0; i < 10; i++) {
+            if (i >= _FoliagePositionsCount) break;
+
             float3 targetPos = _FoliagePositions[i];
             targetPos.y = 0;
 

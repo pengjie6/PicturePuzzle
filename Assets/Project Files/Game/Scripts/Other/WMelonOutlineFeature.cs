@@ -37,6 +37,36 @@ public class WMelonOutlineFeature : ScriptableRendererFeature
     Material compositeMaterialInstance;
 
     // =========================
+    // Mask RT format
+    // =========================
+    // WebGL1 / GLES2 不支持 R8_UNorm 作为 Render 用途（会刷屏
+    // "Texture creation failed. 'R8_UNorm' is not supported for Render usage"），
+    // 此时回退到 RGBA8。shader 只读 .r，视觉结果一致。
+    static GraphicsFormat PickMaskFormat()
+    {
+        // GLES2 设备一律用 RGBA8（R8 作为渲染目标在 WebGL1 上必然失败）
+        if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.OpenGLES2)
+            return GraphicsFormat.R8G8B8A8_UNorm;
+
+        if (SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.R8))
+            return GraphicsFormat.R8_UNorm;
+
+        return GraphicsFormat.R8G8B8A8_UNorm;
+    }
+
+    static bool s_LoggedMaskFormat;
+
+    // =========================
+    // GLES2 / WebGL1 guard
+    // =========================
+    // 该后处理会请求 Color / Depth 的额外副本，并在 WebGL1 上每帧触发
+    // "GL_INVALID_OPERATION: Active draw buffers with missing fragment shader outputs"，
+    // 同时伴随 ShadowAuto / AutoDepth 警告，严重时拖垮整个帧循环（表现为卡在加载页）。
+    // 因此 GLES2 平台直接跳过整个 Feature。
+    static bool s_SkipOnGLES2;
+    static bool s_SkipLogged;
+
+    // =========================
     // Material instance handling
     // =========================
     void EnsureMaterialInstance()
@@ -68,6 +98,8 @@ public class WMelonOutlineFeature : ScriptableRendererFeature
 
     public override void Create()
     {
+        s_SkipOnGLES2 = (SystemInfo.graphicsDeviceType == GraphicsDeviceType.OpenGLES2);
+
         EnsureMaterialInstance();
         pass = new OutlinePass(settings, () => compositeMaterialInstance);
     }
@@ -88,6 +120,18 @@ public class WMelonOutlineFeature : ScriptableRendererFeature
         if (cd.isPreviewCamera) return;
         if (cd.cameraType != CameraType.Game) return;
         if (cd.camera == null) return;
+
+        // GLES2 / WebGL1：跳过描边后处理（见文件顶部说明）
+        if (s_SkipOnGLES2)
+        {
+            if (!s_SkipLogged)
+            {
+                s_SkipLogged = true;
+                Debug.LogWarning("[WMelonOutline] GLES2/WebGL1 不支持描边后处理，已自动跳过（避免 GL_INVALID_OPERATION 与卡帧）");
+            }
+
+            return;
+        }
 
         EnsureMaterialInstance();
         renderer.EnqueuePass(pass);
@@ -127,8 +171,15 @@ public class WMelonOutlineFeature : ScriptableRendererFeature
             filtering = new FilteringSettings(RenderQueueRange.opaque, settings.outlinedLayer);
             renderPassEvent = settings.renderEvent;
 
-            ConfigureInput(ScriptableRenderPassInput.Color);
-            ConfigureInput(ScriptableRenderPassInput.Depth);
+            // GLES2 / WebGL1：该 pass 永远不会入队，就不要再向渲染器申请
+            // Color / Depth 副本。否则即使 pass 没执行，URP 仍要每帧准备
+            // 中间颜色贴图 + 深度拷贝 —— WebGL1 上正是这条链路最容易
+            // 导致"逻辑还在跑、画面不再上屏"（表现为停在加载页、点击无反应）。
+            if (!s_SkipOnGLES2)
+            {
+                ConfigureInput(ScriptableRenderPassInput.Color);
+                ConfigureInput(ScriptableRenderPassInput.Depth);
+            }
         }
 
         public void SetSettings(OutlineSettings newSettings)
@@ -147,15 +198,22 @@ public class WMelonOutlineFeature : ScriptableRendererFeature
         {
             var camDesc = renderingData.cameraData.cameraTargetDescriptor;
 
-            // Mask (R8)
+            // Mask (R8, WebGL1 回退 RGBA8)
             var maskDesc = camDesc;
             maskDesc.depthBufferBits = 0;
             maskDesc.msaaSamples = 1;
-            maskDesc.graphicsFormat = GraphicsFormat.R8_UNorm;
+            maskDesc.graphicsFormat = PickMaskFormat();
 
             RenderingUtils.ReAllocateIfNeeded(
                 ref maskRT, maskDesc, FilterMode.Bilinear, TextureWrapMode.Clamp,
                 name: "_WMelonOutlineMask");
+
+            if (!s_LoggedMaskFormat)
+            {
+                s_LoggedMaskFormat = true;
+                Debug.Log("[WMelonOutline] Mask RT format = " + maskDesc.graphicsFormat
+                          + " / device = " + SystemInfo.graphicsDeviceType);
+            }
 
             // Scene copy
             var sceneDesc = camDesc;
@@ -175,6 +233,11 @@ public class WMelonOutlineFeature : ScriptableRendererFeature
 
             var renderer = renderingData.cameraData.renderer;
             RTHandle cameraColor = renderer.cameraColorTargetHandle;
+
+            // 安全阀：任一 RT 未分配成功时直接跳过，避免下游 NullReferenceException
+            // 与 "XR layout still contains active passes" 连锁报错
+            if (cameraColor == null || maskRT == null || sceneCopyRT == null)
+                return;
 
             CommandBuffer cmd = CommandBufferPool.Get("WMelon Outline (Execute)");
 
@@ -242,7 +305,7 @@ public class WMelonOutlineFeature : ScriptableRendererFeature
             var maskDesc = camDesc;
             maskDesc.depthBufferBits = 0;
             maskDesc.msaaSamples = 1;
-            maskDesc.graphicsFormat = GraphicsFormat.R8_UNorm;
+            maskDesc.graphicsFormat = PickMaskFormat();
 
             TextureHandle mask = rg.CreateTexture(new TextureDesc(maskDesc)
             {

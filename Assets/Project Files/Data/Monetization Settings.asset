@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   iapSettings: {fileID: 1569315140361065267}
   adsSettings: {fileID: 1338303973460554233}
-  isModuleActive: 0
+  isModuleActive: 1
   verboseLogging: 0
   debugMode: 0
   testDevices:
@@ -38,8 +38,8 @@ MonoBehaviour:
   rewardedVideoType: 2
   loadAdsOnStart: 1
   noAdsRewardSprite: {fileID: 21300000, guid: e9da7f14e336254428efd41f37278ab9, type: 3}
-  interstitialFirstStartDelay: 40
-  interstitialStartDelay: 40
+  interstitialFirstStartDelay: 16
+  interstitialStartDelay: 16
   interstitialShowingDelay: 30
   loadingAdDuration: 0
   loadingMessage: "云图加载中.."

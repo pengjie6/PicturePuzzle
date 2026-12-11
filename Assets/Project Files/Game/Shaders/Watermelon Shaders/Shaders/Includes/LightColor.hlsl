@@ -50,8 +50,11 @@
         half lightColorInfluence = _LightColorOn ? _LightColorInfluence : 0;
 
         int count = GetAdditionalLightsCount();
-		for(int i = 0; i < count; i++)
+		for(int i = 0; i < WMELON_MAX_ADDITIONAL_LIGHTS; i++)
 		{
+			// GLES2 / WebGL1：循环边界必须是常量，用提前 break 代替动态条件
+			if (i >= count) break;
+
 			Light additionalLight = GetAdditionalLight(i, positionWS);
 
 			float3 lightColor = lerp(0, additionalLight.color * additionalLight.distanceAttenuation, lightColorInfluence);
