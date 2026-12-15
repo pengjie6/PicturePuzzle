@@ -22,9 +22,9 @@ MonoBehaviour:
   announcementPopupData:
     showAnnouncementPopup: 1
     previewSprite: {fileID: 21300000, guid: 725287c1b60bc1f4abfff23b6c89e821, type: 3}
-    description: 雨锤轻点，敲碎一格
+    description: 星锤轻点，击碎一格
   defaultAmount: 0
-  description: 雨锤轻点，敲碎一格
+  description: 星锤轻点，击碎一格
   requiredLevel: 6
   visualiseActiveState: 0
   backgroundColor: {r: 1, g: 1, b: 1, a: 1}

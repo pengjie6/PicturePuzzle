@@ -104,7 +104,7 @@ namespace Watermelon
             else
             {
                 lockStateObject.SetActive(true);
-                lockText.text = string.Format("第 {0} 关", settings.RequiredLevel);
+                lockText.text = string.Format("第 {0} 星轨", settings.RequiredLevel);
 
                 defaultElementsObjects.SetActive(false);
 

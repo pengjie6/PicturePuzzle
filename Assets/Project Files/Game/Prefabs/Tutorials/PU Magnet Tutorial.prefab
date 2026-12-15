@@ -47,6 +47,6 @@ MonoBehaviour:
   tutorialId: 4
   autoInitialise: 0
   textHighlightColor: {r: 1, g: 0, b: 0, a: 1}
-  firstMessage: 使用这个雨具<br><color={0}>合并</color>相同图案
-  secondMessage: <color={0}>点击</color>图案开始合并
+  firstMessage: 使用这枚星具<br><color={0}>聚合</color>相同星片
+  secondMessage: <color={0}>点击</color>星片开始聚合
   pointerOffset: {x: 0, y: 0, z: 0.4}

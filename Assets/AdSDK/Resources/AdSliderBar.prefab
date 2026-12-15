@@ -505,7 +505,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "前往檐下"
+  m_Text: "前往星港"
 --- !u!114 &397130271281884968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -821,7 +821,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "檐下听雨人"
+  m_Text: "逐星旅人"
 --- !u!1 &6643992202257799578
 GameObject:
   m_ObjectHideFlags: 0
