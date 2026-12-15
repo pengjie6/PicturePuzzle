@@ -7,10 +7,10 @@ namespace Watermelon
     /// <summary>
     /// 激励广告奖励发放（独立文件，不改动任何现有代码/场景/预制体）。
     ///
-    /// 背景：AdSDK 的 AdConfirm 弹窗（"添加星辉 / 看广告领星辉"）由 jiliBtn
+    /// 背景：AdSDK 的 AdConfirm 弹窗（"添加檐火 / 看广告领檐火"）由 jiliBtn
     /// 按钮的序列化事件直接 SetActive 显示，绕过了 AdConfirm.Show()，
     /// 导致其私有回调 onCompleted 始终为 null——玩家看完激励视频后
-    /// 不会收到任何星辉奖励。
+    /// 不会收到任何檐火奖励。
     ///
     /// v2 修复（2026-12-11）：旧版用 GetField("instance")/GetField("onCompleted")
     /// 按名字反射，但 OPS Obfuscator 开启了 Obfuscate_Fields=True，
@@ -30,10 +30,10 @@ namespace Watermelon
     /// </summary>
     public class AdRewardGranter : MonoBehaviour
     {
-        /// <summary>true = 看完激励广告发放星辉；false = 恢复模板默认行为。</summary>
+        /// <summary>true = 看完激励广告发放檐火；false = 恢复模板默认行为。</summary>
         private static readonly bool ENABLED = true;
 
-        /// <summary>每次完整观看激励视频奖励的星辉数量。</summary>
+        /// <summary>每次完整观看激励视频奖励的檐火数量。</summary>
         private const int REWARD_COINS = 500;
 
         private static FieldInfo instanceField;   // AdConfirm 的静态单例字段（按类型匹配）
@@ -119,14 +119,14 @@ namespace Watermelon
             if (callbackField.GetValue(adConfirm) is Action existing && existing != null) return;
 
             callbackField.SetValue(adConfirm, (Action)GrantReward);
-            Debug.Log($"[AdRewardGranter] 已挂载激励广告奖励回调（{REWARD_COINS} 星辉/次）。");
+            Debug.Log($"[AdRewardGranter] 已挂载激励广告奖励回调（{REWARD_COINS} 檐火/次）。");
         }
 
         private static void GrantReward()
         {
             CurrencyController.Add(CurrencyType.Coins, REWARD_COINS, "AdConfirmRV");
             SaveController.MarkAsSaveIsRequired();
-            Debug.Log($"[AdRewardGranter] 激励视频观看完成，发放 {REWARD_COINS} 星辉。");
+            Debug.Log($"[AdRewardGranter] 激励视频观看完成，发放 {REWARD_COINS} 檐火。");
         }
     }
 }

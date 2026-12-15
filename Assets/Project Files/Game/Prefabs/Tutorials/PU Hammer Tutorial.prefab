@@ -47,6 +47,6 @@ MonoBehaviour:
   tutorialId: 3
   autoInitialise: 0
   textHighlightColor: {r: 1, g: 0, b: 0, a: 1}
-  firstMessage: 使用这个星具<br><color={0}>敲掉</color>一个 1×1 星块
-  secondMessage: <color={0}>点击</color>星块<br>敲掉 1×1 碎块
+  firstMessage: 使用这个雨具<br><color={0}>敲掉</color>一个 1×1 窗影
+  secondMessage: <color={0}>点击</color>窗影<br>敲掉 1×1 窗影
   pointerOffset: {x: 0, y: 0, z: 0.4}

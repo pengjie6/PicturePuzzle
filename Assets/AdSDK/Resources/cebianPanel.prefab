@@ -439,7 +439,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "星港"
+  m_Text: "檐下"
 --- !u!1 &3406605601740063567
 GameObject:
   m_ObjectHideFlags: 0
@@ -677,7 +677,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "1，点击抖音主界面星港图标"
+  m_Text: "1，点击抖音主界面檐下图标"
 --- !u!1 &5959204209637484747
 GameObject:
   m_ObjectHideFlags: 0

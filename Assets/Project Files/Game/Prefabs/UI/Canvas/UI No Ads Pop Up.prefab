@@ -533,7 +533,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 让星夜不再被惊扰。
+  m_text: 让檐雨不再被惊扰。
 
     看广告领奖励不受影响。
   m_isRightToLeft: 0

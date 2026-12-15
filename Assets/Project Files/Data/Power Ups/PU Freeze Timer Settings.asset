@@ -22,9 +22,9 @@ MonoBehaviour:
   announcementPopupData:
     showAnnouncementPopup: 1
     previewSprite: {fileID: 21300000, guid: 37ef72b3b22da6d4eb3ba835a90996b1, type: 3}
-    description: 星河流驻，静止十秒
+    description: 雨声暂歇，静止十秒
   defaultAmount: 0
-  description: 星河流驻，静止十秒
+  description: 雨声暂歇，静止十秒
   requiredLevel: 5
   visualiseActiveState: 0
   backgroundColor: {r: 1, g: 1, b: 1, a: 1}
