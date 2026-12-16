@@ -193,7 +193,7 @@ MonoBehaviour:
   - levelType: 0
     prefab: {fileID: 5349201653133725730, guid: a545dc05b48f0714cac7c396c21533ff,
       type: 3}
-    lable: 浅眠
+    lable: 梦幻
     icon: {fileID: 0}
     iconScale: 1
     iconColor: {r: 1, g: 1, b: 1, a: 1}
@@ -201,7 +201,7 @@ MonoBehaviour:
   - levelType: 1
     prefab: {fileID: 5349201653133725730, guid: 9c7b615dd7d12de42b2288b001500b20,
       type: 3}
-    lable: 深眠
+    lable: 霓虹
     icon: {fileID: 21300000, guid: a1d5d5a2b5c2af447bd550e7131a43e5, type: 3}
     iconScale: 1
     iconColor: {r: 1, g: 1, b: 1, a: 1}

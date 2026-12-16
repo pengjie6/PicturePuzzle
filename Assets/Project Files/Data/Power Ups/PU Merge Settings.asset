@@ -22,9 +22,9 @@ MonoBehaviour:
   announcementPopupData:
     showAnnouncementPopup: 1
     previewSprite: {fileID: 21300000, guid: 492f511bd99c227438c49cf49489c917, type: 3}
-    description: 云块相融，合而为一
+    description: 彩块相融，合而为一
   defaultAmount: 0
-  description: 云块相融，合而为一
+  description: 彩块相融，合而为一
   requiredLevel: 9
   visualiseActiveState: 0
   backgroundColor: {r: 1, g: 1, b: 1, a: 1}

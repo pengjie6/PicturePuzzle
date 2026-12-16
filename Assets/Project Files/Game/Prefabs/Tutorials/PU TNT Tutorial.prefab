@@ -47,6 +47,6 @@ MonoBehaviour:
   tutorialId: 5
   autoInitialise: 0
   textHighlightColor: {r: 1, g: 0, b: 0, a: 1}
-  firstMessage: 使用这个云具<br>进入<color={0}>自由移动</color>模式
-  secondMessage: <color={0}>拖动</color>云块穿过任何障碍
+  firstMessage: 使用这枚幻具<br>进入<color={0}>自由移动</color>模式
+  secondMessage: <color={0}>拖动</color>彩块穿越任何障碍
   pointerOffset: {x: 0, y: 0, z: 0.4}

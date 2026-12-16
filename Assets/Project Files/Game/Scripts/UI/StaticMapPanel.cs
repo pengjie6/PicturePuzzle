@@ -6,7 +6,7 @@ namespace Watermelon
 {
     public class StaticMapPanel : MonoBehaviour
     {
-        private const string BUTTON_TEXT = "第 {0} 关";
+        private const string BUTTON_TEXT = "第 {0} 幻境";
 
         [SerializeField] RectTransform[] mapElementPositions;
 

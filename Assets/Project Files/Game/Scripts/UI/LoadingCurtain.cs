@@ -87,7 +87,7 @@ namespace Watermelon
 
     public class LoadingCurtainBehaviour : MonoBehaviour
     {
-        // 与游戏主题（暮蓝夜空 + 暖黄小灯）保持一致
+        // 与游戏主题（幻彩霓虹 + 柔光方块）保持一致
         private static readonly Color BackgroundColor = new Color(0.086f, 0.110f, 0.176f, 1f);
         private static readonly Color DotColor = new Color(0.980f, 0.816f, 0.400f, 1f);
 
