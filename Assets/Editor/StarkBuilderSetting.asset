@@ -52,7 +52,7 @@ MonoBehaviour:
   NativeWhiteListRegex:
   - com.bytedance.starksdk
   - _Backup~
-  _appId: tt1ede686380a0448002
+  _appId: tt00d876659ea9ce4107
   version: 
   autoVersion: 0
   _webglPackagePath: D:\unitystudy\project\Unity2022_PicturePuzzle\tt-minigame\tt-minigame

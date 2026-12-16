@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 using System.Collections.Generic;
 
 namespace Watermelon
@@ -40,6 +41,9 @@ namespace Watermelon
         private CurrencyAmount currentReward;
         private int rewardMultiplier = 2;
 
+        /// <summary>本局双倍奖励是否已领取（防止重复触发）。</summary>
+        private bool extraRewardClaimed;
+
         public override void Init()
         {
             NotchSaveArea.RegisterRectTransform(safeAreaRectTransform);
@@ -51,11 +55,16 @@ namespace Watermelon
             extraRewardCanvasGroup = extraRewardButton.GetComponent<CanvasGroup>();
 
             coinsPanelScalable = new UIScaleAnimation(coinsPanelUI);
+
+            // 广告入口可见性增强：按钮顶部叠加"广告"角标（字体复用现有 CJK 文本，保证"广告"二字可渲染）
+            ExtraRewardAdBadge.Attach(extraRewardButton, extraRewardMultiplierText.font);
         }
 
         #region Show/Hide
         public override void PlayShowAnimation()
         {
+            extraRewardClaimed = false;
+
             extraRewardCanvasGroup.alpha = 0;
             extraRewardCanvasGroup.gameObject.SetActive(false);
             extraRewardCanvasGroup.interactable = false;
@@ -110,28 +119,52 @@ namespace Watermelon
         #region Buttons
         private void OnExtraRewardButtonClicked()
         {
-            GraphicRaycaster.enabled = false;
+            if (extraRewardClaimed) return;
 
             AudioController.PlaySound(AudioController.AudioClips.buttonSound);
 
-            AdsManager.ShowRewardBasedVideo((reward) =>
+            // 先弹出 AdConfirm 确认面板：玩家点"确认"后才播放激励广告
+            AdConfirm.Show(OnExtraRewardAdWatched);
+
+            // 监视弹窗：若玩家直接关闭/广告失败未发放，清理残留回调，避免影响其他广告入口
+            StartCoroutine(WatchAdConfirmWindow());
+        }
+
+        private IEnumerator WatchAdConfirmWindow()
+        {
+            yield return null; // 等弹窗实例化
+
+            GameObject confirmGo = AdConfirmHelper.GetInstanceObject();
+            if (confirmGo == null) yield break;
+
+            yield return new WaitUntil(() => confirmGo == null || !confirmGo.activeInHierarchy);
+
+            if (!extraRewardClaimed)
             {
-                if(reward)
-                {
-                    int rewardAmount = currentReward.Amount * rewardMultiplier;
+                AdConfirmHelper.ClearRewardCallback();
+            }
+        }
 
-                    FloatingCloud.SpawnCurrency(currentReward.CurrencyType.ToString(), (RectTransform)extraRewardButton.transform, coinsPanelUI.Image.rectTransform, 10, "", () =>
-                    {
-                        CurrencyController.Add(currentReward.CurrencyType, rewardAmount, "CompleteRV");
+        private void OnExtraRewardAdWatched()
+        {
+            // 过期保护：页面已关闭/已领取时不再发放（回调可能被其他入口复用后残留）
+            if (!gameObject.activeInHierarchy || extraRewardClaimed) return;
 
-                        GameController.OnCompleteRewardRecieved();
-                    });
-                }
-                else
-                {
-                    GraphicRaycaster.enabled = true;
-                }
-            }, "LevelComplete");
+            extraRewardClaimed = true;
+
+            // 用完即清，让 AdRewardGranter 之后能重新给"看广告领500"入口挂回调
+            AdConfirmHelper.ClearRewardCallback();
+
+            GraphicRaycaster.enabled = false;
+
+            int rewardAmount = currentReward.Amount * rewardMultiplier;
+
+            FloatingCloud.SpawnCurrency(currentReward.CurrencyType.ToString(), (RectTransform)extraRewardButton.transform, coinsPanelUI.Image.rectTransform, 10, "", () =>
+            {
+                CurrencyController.Add(currentReward.CurrencyType, rewardAmount, "CompleteRV");
+
+                GameController.OnCompleteRewardRecieved();
+            });
         }
 
         private void OnNextLevelButtonClicked()
