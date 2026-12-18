@@ -35,7 +35,7 @@ namespace Watermelon
             rt.anchorMax = new Vector2(0.5f, 1f);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = new Vector2(0f, 2f);   // 骑在按钮上边缘，像个标签
-            rt.sizeDelta = new Vector2(132f, 52f);
+            rt.sizeDelta = new Vector2(204f, 52f);
             rt.localScale = Vector3.one;
 
             Image bg = badge.GetComponent<Image>();
@@ -53,7 +53,7 @@ namespace Watermelon
 
             TextMeshProUGUI label = labelGo.GetComponent<TextMeshProUGUI>();
             label.font = cjkFont;
-            label.text = "广告";
+            label.text = "视频广告";
             label.fontSize = 38;
             label.color = new Color(0.10f, 0.14f, 0.24f); // 深暮蓝
             label.alignment = TextAlignmentOptions.Center;
