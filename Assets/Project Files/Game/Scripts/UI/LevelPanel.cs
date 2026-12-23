@@ -18,7 +18,7 @@ namespace Watermelon
             LevelData levelData = levelRepresentation.LevelData;
             MapLevelData mapLevelData = levelDatabase.GetMapLevelData(levelData.Type);
 
-            levelText.text = string.Format("第 {0} 星轨", levelIndex + 1);
+            levelText.text = string.Format("第 {0} 霞境", levelIndex + 1);
             levelText.color = mapLevelData.TextColor;
 
             Sprite customIcon = mapLevelData.Icon;

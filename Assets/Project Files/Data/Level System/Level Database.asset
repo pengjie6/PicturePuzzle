@@ -193,7 +193,7 @@ MonoBehaviour:
   - levelType: 0
     prefab: {fileID: 5349201653133725730, guid: a545dc05b48f0714cac7c396c21533ff,
       type: 3}
-    lable: 静谧星轨
+    lable: 静谧霞湾
     icon: {fileID: 0}
     iconScale: 1
     iconColor: {r: 1, g: 1, b: 1, a: 1}
@@ -201,7 +201,7 @@ MonoBehaviour:
   - levelType: 1
     prefab: {fileID: 5349201653133725730, guid: 9c7b615dd7d12de42b2288b001500b20,
       type: 3}
-    lable: 星轨争锋
+    lable: 霞光漫卷 · 静享悠然
     icon: {fileID: 21300000, guid: a1d5d5a2b5c2af447bd550e7131a43e5, type: 3}
     iconScale: 1
     iconColor: {r: 1, g: 1, b: 1, a: 1}

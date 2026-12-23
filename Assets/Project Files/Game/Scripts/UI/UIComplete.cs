@@ -72,7 +72,7 @@ namespace Watermelon
 
             Currency rewardCurrency = currentReward.Currency;
             extraRewardCurrencyImage.sprite = rewardCurrency.Icon;
-            extraRewardMultiplierText.text = $"金币 x{rewardMultiplier}";
+            extraRewardMultiplierText.text = $"霞光 x{rewardMultiplier}";
 
             nextLevelRewardCurrencyImage.sprite = rewardCurrency.Icon;
             nextLevelRewardText.text = currentReward.Amount.ToString();

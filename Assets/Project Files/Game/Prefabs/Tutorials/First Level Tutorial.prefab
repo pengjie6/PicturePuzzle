@@ -47,4 +47,4 @@ MonoBehaviour:
   tutorialId: 1
   autoInitialise: 0
   textHighlightColor: {r: 1, g: 0, b: 0, a: 1}
-  firstMessage: <color={0}>拖动</color>星片<br>拼出完整星图
+  firstMessage: <color={0}>拖动</color>霞片<br>拼出完整霞卷

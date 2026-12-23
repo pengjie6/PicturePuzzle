@@ -47,6 +47,6 @@ MonoBehaviour:
   tutorialId: 3
   autoInitialise: 0
   textHighlightColor: {r: 1, g: 0, b: 0, a: 1}
-  firstMessage: 使用这枚星具<br><color={0}>击碎</color>一个 1×1 星片
-  secondMessage: <color={0}>点击</color>星片<br>击碎 1×1 星片
+  firstMessage: 使用这枚霞具<br><color={0}>击碎</color>一个 1×1 霞片
+  secondMessage: <color={0}>点击</color>霞片<br>击碎 1×1 霞片
   pointerOffset: {x: 0, y: 0, z: 0.4}

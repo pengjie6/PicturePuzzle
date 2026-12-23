@@ -42,7 +42,7 @@ MonoBehaviour:
   interstitialStartDelay: 16
   interstitialShowingDelay: 30
   loadingAdDuration: 0
-  loadingMessage: "星轨加载中.."
+  loadingMessage: "霞光加载中.."
   dummyContainer:
     bannerPosition: 0
 --- !u!114 &1569315140361065267
